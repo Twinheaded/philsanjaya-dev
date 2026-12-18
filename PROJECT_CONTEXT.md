@@ -97,7 +97,7 @@ npm ci              # lockfile install (works cleanly; does not modify tracked f
 npm run dev         # dev server, localhost:4321
 npm run verify      # the local gate: astro check && astro build && vitest run
 npm run preview     # serve dist/ at localhost:4322 (no _headers applied)
-npm audit           # 17 known vulnerabilities, tracked in PHI-147
+npm audit           # 10 known vulnerabilities after PHI-192 (2026-12-18); Astro 7 in PHI-196, wrangler in PHI-203
 ```
 
 `.claude/launch.json` (gitignored) defines `astro-dev` (4321) and
@@ -140,8 +140,8 @@ otherwise byte-identical to production (verified 2026-11-05).
 
 ## Branches
 
-- `main` — production. Local `main` is 1 commit ahead of `origin/main`
-  (`dc88124`, a PRD docs edit, not yet pushed; the site build is unaffected).
+- `main` — production. Every push to it deploys (see the push routine above).
+  Local `main` matched `origin/main` at `4d910d3` on 2026-12-18 (PHI-192).
 - `redesign/inventors-workbench` — the "Inventor's Workbench" total redesign
   (Three.js desk scene), 22 commits ahead of `main`, merge-base `c4f7725`. Its
   future is undecided since PHI-72 was canceled (2026-10-20). Its CI adds a
