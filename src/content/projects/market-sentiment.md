@@ -26,9 +26,7 @@ metrics:
     source: repo README, Results — the rule fixed in advance needed 5 of 5
   - label: MAE gap, original vs corrected setup
     value: $0.31
-    source: docs/analysis/p4-regression.md — $2.35 original, $2.66 corrected, same seeds; combines removing both leaks with a validation split (660 training samples, not 737)
-links:
-  - { label: Source on GitHub, url: 'https://github.com/Twinheaded/sentiment-stock-predictor' }
+    source: docs/analysis/p4-regression.md — $2.35 original, $2.66 corrected, same seeds; combines removing both leaks with a validation split and gaps at the split boundaries (660 training samples, not 737)
 ---
 
 ## Problem
@@ -108,8 +106,10 @@ used different data, a different test set and a different metric.
 **Price forecast (IBM, 185 test samples, five seeds).** The GRU's mean absolute error
 (MAE) is $2.66 a share, against $1.96 for the naive forecast, and it was lower on none
 of the five seeds. The original code, on the same test samples and seeds, gave $2.35.
-That $0.31 gap combines removing both leaks with setting aside a validation set, which
-left the corrected model 660 training samples instead of 737.
+That $0.31 gap is the combined effect of everything the fix changed: removing both
+leaks, setting aside a validation set and leaving short gaps where the data is split.
+Together, the validation set (69 samples) and the gaps (8) left the corrected model 660
+training samples instead of 737.
 
 The price-only baseline was weak, scoring below the majority guess in the headline run
 and all three comparisons, so these results apply to this model only.
@@ -120,10 +120,10 @@ I came back to this project to find out whether news sentiment adds anything bey
 prices. On this data and with this model, the answer is no measurable effect, and the
 F1 improvement from my original report could not be produced again.
 
-The investigation changed my understanding of model evaluation. Fitting the scalers on
-every row, letting early stopping use the test set and having no validation split each
-look like small choices, but together they made the forecaster's error look about 12%
-lower than it was. Simple baselines turned out to matter just as much. The sentiment
+The investigation changed my understanding of model evaluation. The evaluation choices
+in my original setup each seemed minor, but together they made the forecaster's error
+appear about 12% lower than it was after the correction.
+Simple baselines turned out to matter just as much. The sentiment
 model made 304 correct predictions across 598 test days, one more than always
 predicting "down", and repeating the last closing price beat the GRU on every seed. An
 accuracy or error figure only meant something once I had compared it with a baseline
